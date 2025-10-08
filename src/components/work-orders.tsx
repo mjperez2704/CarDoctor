@@ -87,7 +87,7 @@ export function WorkOrders({ initialWorkOrders, clients, employees }: WorkOrders
                                     </TableCell>
                                     <TableCell>{order.cliente_razon_social}</TableCell>
                                     <TableCell>{order.vehiculo_descripcion}</TableCell>
-                                    <TableCell>{new Date(order.fecha).toLocaleDateString()}</TableCell>
+                                    <TableCell>{new Date(order.fecha_creacion).toLocaleDateString()}</TableCell>
                                     <TableCell>{order.tecnico_nombre || "Sin Asignar"}</TableCell>
                                     <TableCell>
                                         <Badge variant={statusVariant[order.estado] || 'secondary'}>
