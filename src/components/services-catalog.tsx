@@ -23,6 +23,16 @@ import {
     DropdownMenuLabel,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { MoreHorizontal, PlusCircle, File, ListFilter, Edit, Trash2 } from "lucide-react";
 import type { Service } from "@/app/(protected)/catalogs/services/actions";
 import { ServiceFormModal } from "./service-form-modal";
@@ -33,6 +43,7 @@ export function ServicesCatalog({ initialServices }: { initialServices: Service[
     const [services, setServices] = React.useState(initialServices);
     const [selectedService, setSelectedService] = React.useState<Service | null>(null);
     const [isFormModalOpen, setFormModalOpen] = React.useState(false);
+    const [isDeleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
     const { toast } = useToast();
 
     React.useEffect(() => {
@@ -44,15 +55,22 @@ export function ServicesCatalog({ initialServices }: { initialServices: Service[
         setFormModalOpen(true);
     };
 
-    const handleDelete = async (service: Service) => {
-        if (confirm(`¿Estás seguro que deseas eliminar el servicio "${service.nombre}"?`)) {
-            const result = await deleteService(service.id);
-            toast({
-                title: result.success ? "Éxito" : "Error",
-                description: result.message,
-                variant: result.success ? "default" : "destructive",
-            });
-        }
+    const handleOpenDeleteDialog = (service: Service) => {
+        setSelectedService(service);
+        setDeleteDialogOpen(true);
+    };
+
+    const handleDelete = async () => {
+        if (!selectedService) return;
+        const result = await deleteService(selectedService.id);
+        toast({
+            title: result.success ? "Éxito" : "Error",
+            description: result.message,
+            variant: result.success ? "default" : "destructive",
+        });
+        setDeleteDialogOpen(false);
+        setSelectedService(null);
+        // Note: Revalidation should happen via revalidatePath in the server action
     };
 
     return (
@@ -109,7 +127,7 @@ export function ServicesCatalog({ initialServices }: { initialServices: Service[
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     className="text-destructive"
-                                                    onClick={() => handleDelete(service)}
+                                                    onClick={() => handleOpenDeleteDialog(service)}
                                                 >
                                                     <Trash2 className="mr-2 h-4 w-4" />
                                                     Eliminar
@@ -129,6 +147,23 @@ export function ServicesCatalog({ initialServices }: { initialServices: Service[
                 onCloseAction={() => setFormModalOpen(false)}
                 service={selectedService}
             />
+
+            <AlertDialog open={isDeleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>¿Estás seguro que deseas eliminar el servicio?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Esta acción marcará el servicio "{selectedService?.nombre}" como inactivo. No se eliminará permanentemente.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction onClick={handleDelete} className="bg-destructive hover:bg-destructive/90">
+                            Sí, eliminar
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </>
     );
 }
