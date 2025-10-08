@@ -109,7 +109,7 @@ export function VehicleStatus({ initialVehicles }: VehicleStatusProps) {
             {selectedVehicle && (
                 <VehicleDetailModal
                     isOpen={isModalOpen}
-                    onCloseActionAction={() => setIsModalOpen(false)}
+                    onCloseAction={() => setIsModalOpen(false)}
                     vehicle={selectedVehicle}
                 />
             )}

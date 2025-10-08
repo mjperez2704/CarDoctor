@@ -124,7 +124,7 @@ export function WorkOrders({ initialWorkOrders, clients, employees }: WorkOrders
 
             <WorkOrderFormModal
                 isOpen={isFormModalOpen}
-                onCloseActionAction={() => setFormModalOpen(false)}
+                onCloseAction={() => setFormModalOpen(false)}
                 clients={clients}
                 employees={employees}
                 order={selectedOrder}
