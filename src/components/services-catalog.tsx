@@ -103,13 +103,13 @@ export function ServicesCatalog({ initialServices }: { initialServices: Service[
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
                                                 <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                                                <DropdownMenuItem onSelect={() => handleOpenFormModal(service)}>
+                                                <DropdownMenuItem onClick={() => handleOpenFormModal(service)}>
                                                     <Edit className="mr-2 h-4 w-4" />
                                                     Editar
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     className="text-destructive"
-                                                    onSelect={() => handleDelete(service)}
+                                                    onClick={() => handleDelete(service)}
                                                 >
                                                     <Trash2 className="mr-2 h-4 w-4" />
                                                     Eliminar
