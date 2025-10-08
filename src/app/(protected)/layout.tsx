@@ -3,6 +3,7 @@ import {
     Car,
     CircleUserRound,
     ClipboardList,
+    Clock, // <--- Icono agregado
     Contact,
     FileText,
     Fingerprint,
@@ -18,7 +19,7 @@ import {
     Users,
     Warehouse,
     Wrench,
-    Monitor, // <--- Icono agregado
+    Monitor,
 } from 'lucide-react';
 import Link from 'next/link';
 // CORRECCIÓN: Se importan SheetHeader y SheetTitle
@@ -51,11 +52,9 @@ const NavMenu = ({className} : {className?: string}) => (
             </AccordionTrigger>
             <AccordionContent className="pl-4">
                 <nav className="grid items-start gap-1">
-                    {/* ===== INICIO DE LA MODIFICACIÓN ===== */}
                     <NavLink href="/pos" variant="dark">
                         <Monitor className="h-4 w-4" /> Ventas (POS)
                     </NavLink>
-                    {/* ===== FIN DE LA MODIFICACIÓN ===== */}
                     <NavLink href="/reception" variant="dark">
                         <Car className="h-4 w-4" /> Recepción de Vehículos
                     </NavLink>
@@ -88,6 +87,11 @@ const NavMenu = ({className} : {className?: string}) => (
                     <NavLink href="/catalogs/products" variant="dark">
                         <Package className="h-4 w-4" /> Refacciones
                     </NavLink>
+                    {/* ===== INICIO DE LA MODIFICACIÓN ===== */}
+                    <NavLink href="/catalogs/services" variant="dark">
+                        <Clock className="h-4 w-4" /> Servicios
+                    </NavLink>
+                    {/* ===== FIN DE LA MODIFICACIÓN ===== */}
                     <NavLink href="/catalogs/tools" variant="dark">
                         <Wrench className="h-4 w-4" /> Herramientas
                     </NavLink>
