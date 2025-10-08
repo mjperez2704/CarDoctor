@@ -9,6 +9,7 @@ import {
     DollarSign,
     Package,
     Wrench,
+    Zap, // <-- Icono nuevo
 } from "lucide-react";
 import {
     Bar,
@@ -97,6 +98,19 @@ export function Dashboard({
 
     return (
         <div className="flex flex-col gap-4">
+            {/* ===== INICIO: Botón de Orden Flash ===== */}
+            <div className="grid grid-cols-1">
+                <Card className="bg-red-600 hover:bg-red-700 text-white transition-colors">
+                    <Link href="/flash/work-order">
+                        <CardHeader className="flex flex-row items-center justify-center space-y-0 p-4">
+                            <Zap className="h-8 w-8 mr-4" />
+                            <CardTitle className="text-2xl font-bold">ORDEN DE SERVICIO FLASH</CardTitle>
+                        </CardHeader>
+                    </Link>
+                </Card>
+            </div>
+            {/* ===== FIN: Botón de Orden Flash ===== */}
+
             <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
                 {/* Órdenes Activas */}
                 <Card>
