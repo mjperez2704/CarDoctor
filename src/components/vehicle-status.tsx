@@ -14,6 +14,7 @@ import { VehicleDetailModal } from "./vehicle-detail-modal";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
 import type { VehicleInService } from "@/app/(protected)/catalogs/vehicles/actions";
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 type VehicleStatusProps = {
     initialVehicles: VehicleInService[];
@@ -60,7 +61,9 @@ export function VehicleStatus({ initialVehicles }: VehicleStatusProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {vehicles.map((vehicle) => {
                     const timeStatus = getTimeStatus(vehicle.id);
-                    const imageUrl = "/assets/vehiculo_" + vehicle.id + ".png";
+                    // Corrección: Obtener imagen del JSON o usar fallback seguro
+                    const imageObj = placeholderImages.vehicles.find(img => img.id === (vehicle.id % placeholderImages.vehicles.length) + 1);
+                    const imageUrl = vehicle.imagen_url || imageObj?.imagen || "/assets/vehiculo_1.png";
 
                     return (
                         <Card key={vehicle.id} className="overflow-hidden">

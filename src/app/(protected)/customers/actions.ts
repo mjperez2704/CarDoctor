@@ -5,6 +5,7 @@ import pool from '@/lib/db';
 import type { RowDataPacket } from 'mysql2';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 // ... (interfaces y acciones get... sin cambios) ...
 export interface Customer {
@@ -90,6 +91,13 @@ export async function getBrandsAndModels() {
 export async function addVehicleToCustomer(prevState: any, formData: FormData) {
     const customerId = parseInt(formData.get('customerId') as string, 10);
     const vehicleImage = formData.get('imagen_vehiculo') as File;
+
+    // Lógica para asignar imagen de placeholder aleatoria
+    const randomImageIndex = Math.floor(Math.random() * placeholderImages.vehicles.length);
+    const randomImage = placeholderImages.vehicles[randomImageIndex].imagen;
+    const imageUrl = (vehicleImage && vehicleImage.size > 0) ? `/path/to/uploaded/images/${vehicleImage.name}` : randomImage;
+
+
     const rawFormData = {
         placas: formData.get('placas') as string || null,
         marca_id: formData.get('marca_id') ? parseInt(formData.get('marca_id') as string, 10) : null,
@@ -98,7 +106,7 @@ export async function addVehicleToCustomer(prevState: any, formData: FormData) {
         color: formData.get('color') as string || null,
         vin: formData.get('vin') as string || null,
         motor: formData.get('motor') as string || null,
-        imagen_url: vehicleImage && vehicleImage.size > 0 ? `/assets/vehiculo_${Math.floor(Math.random() * 4) + 1}.png` : null,
+        imagen_url: imageUrl,
     };
     if (!customerId || (!rawFormData.placas && !rawFormData.vin)) {
         return { success: false, message: 'Se requiere el ID del cliente y al menos la placa o el VIN.' };
