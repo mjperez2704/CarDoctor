@@ -1,4 +1,4 @@
-// src/app/(flash)/work-order/page.tsx
+// src/app/flash/work-order/page.tsx
 
 import { getCustomers, getVehicles, getProductsAndServices } from "./actions";
 import { FlashWorkOrderInterface } from "@/components/flash-work-order";

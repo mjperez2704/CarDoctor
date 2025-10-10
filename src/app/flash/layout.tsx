@@ -1,4 +1,4 @@
-// src/app/(flash)/layout.tsx
+// src/app/flash/layout.tsx
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
