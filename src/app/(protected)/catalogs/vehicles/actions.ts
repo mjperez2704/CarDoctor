@@ -9,7 +9,7 @@ export interface VehicleInService extends RowDataPacket {
     folio: string;
     fecha: string;
     cliente_id: number;
-    equipo_id: number;
+    vehiculo_id: number;
     diagnostico_ini: string | null;
     estado: string;
     clientName: string;
@@ -25,7 +25,7 @@ export async function getVehiclesInService(): Promise<VehicleInService[]> {
             SELECT
                 os.id,
                 os.folio,
-                os.fecha_creacion,
+                os.fecha_creacion AS fecha,
                 os.cliente_id,
                 os.vehiculo_id,
                 os.diagnostico_ini,
@@ -35,7 +35,6 @@ export async function getVehiclesInService(): Promise<VehicleInService[]> {
                 v.imagen_url
             FROM ordenes_servicio os
                      JOIN clientes c ON os.cliente_id = c.id
-                -- SOLUCIÓN: Se cambió el JOIN para usar vehiculo_id en lugar de equipo_id
                      JOIN vehiculos v ON os.vehiculo_id = v.id
                      LEFT JOIN marcas m ON v.marca_id = m.id
                      LEFT JOIN modelos mo ON v.modelo_id = mo.id
