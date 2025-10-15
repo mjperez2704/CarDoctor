@@ -4,17 +4,17 @@
         {
             "id": 1,
             "hint": "white sedan",
-            "imagen": "/assets/vehiculo_1.png"
+            "imagen": "/assets/vehiculo_2.png"
         },
         {
             "id": 2,
             "hint": "black sedan",
-            "imagen": "/assets/vehiculo_2.png"
+            "imagen": "/assets/vehiculo_3.png"
         },
         {
             "id": 3,
             "hint": "red sportscar",
-            "imagen": "/assets/vehiculo_3.png"
+            "imagen": "/assets/vehiculo_1.png"
         },
         {
             "id": 4,

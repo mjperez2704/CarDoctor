@@ -29,7 +29,7 @@ import { File, ListFilter, MoreHorizontal, PlusCircle, Pencil, Trash2 } from "lu
 import type { Cliente, Empleado } from "@/lib/types";
 import type { Reception } from "@/app/(protected)/reception/actions";
 import { Badge } from "./ui/badge";
-import { ReceptionChecklistModal } from "./reception-checklist-modal";
+import { ReceptionSheet } from "./reception-sheet";
 import { ReceptionDeleteDialog } from "./reception-delete-dialog";
 
 type ReceptionManagerProps = {
@@ -76,6 +76,7 @@ export function ReceptionManager({
         DIAGNOSTICO: "secondary",
         AUTORIZACION: "secondary",
         EN_REPARACION: "default",
+        PRUEBAS: "default",
         LISTO: "default",
         ENTREGADO: "default",
         CANCELADO: "destructive",
@@ -154,7 +155,7 @@ export function ReceptionManager({
 
             {/* Modal para Crear/Editar Recepción */}
             {(modal.type === 'create' || modal.type === 'edit') && (
-                <ReceptionChecklistModal
+                <ReceptionSheet
                     isOpen={modal.type === 'create' || modal.type === 'edit'}
                     onCloseAction={closeModal}
                     clients={clients}

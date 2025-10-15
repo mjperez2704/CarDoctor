@@ -1,8 +1,7 @@
-// src/components/reception-checklist-modal.tsx
 
 "use client";
 
-import React, { useActionState, useEffect } from "react";
+import React, { useActionState, useEffect, use, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { useToast } from "@/hooks/use-toast";
 import type { Cliente, Empleado } from "@/lib/types";
@@ -10,13 +9,13 @@ import { getVehiclesByCustomerId, type Vehicle } from "@/app/(protected)/custome
 import { createReceptionAndWorkOrder, updateReception, type Reception } from "@/app/(protected)/reception/actions";
 
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-    DialogFooter,
-} from "@/components/ui/dialog";
+    Sheet,
+    SheetContent,
+    SheetHeader,
+    SheetTitle,
+    SheetDescription,
+    SheetFooter,
+} from "@/components/ui/sheet";
 import {
     Select,
     SelectContent,
@@ -75,7 +74,7 @@ function SubmitButton({ isEditing }: { isEditing: boolean }) {
     );
 }
 
-type ReceptionChecklistModalProps = {
+type ReceptionSheetProps = {
     isOpen: boolean;
     onCloseAction: () => void;
     clients: Cliente[];
@@ -83,12 +82,12 @@ type ReceptionChecklistModalProps = {
     reception?: Reception | null; // <-- Prop opcional para edición
 };
 
-export function ReceptionChecklistModal({
+export function ReceptionSheet({
                                             isOpen,
                                             onCloseAction,
                                             clients,
                                             reception,
-                                        }: ReceptionChecklistModalProps) {
+                                        }: ReceptionSheetProps) {
     const { toast } = useToast();
     const isEditing = !!reception;
 
@@ -132,19 +131,19 @@ export function ReceptionChecklistModal({
     }, [isOpen]);
 
     return (
-        <Dialog open={isOpen} onOpenChange={onCloseAction}>
-            <DialogContent className="max-w-3xl">
-                <DialogHeader>
-                    <DialogTitle>{isEditing ? "Editar Recepción" : "Registrar Recepción de Vehículo"}</DialogTitle>
-                    <DialogDescription>
+        <Sheet open={isOpen} onOpenChange={onCloseAction}>
+            <SheetContent className="max-w-3xl w-full sm:w-3/4 lg:w-1/2">
+                <SheetHeader>
+                    <SheetTitle>{isEditing ? "Editar Recepción" : "Registrar Recepción de Vehículo"}</SheetTitle>
+                    <SheetDescription>
                         {isEditing ? "Actualice los datos de la recepción." : "Complete el checklist para crear una nueva Orden de Servicio."}
-                    </DialogDescription>
-                </DialogHeader>
-                <form ref={formRef} action={dispatchFormAction} className="space-y-4">
+                    </SheetDescription>
+                </SheetHeader>
+                <form ref={formRef} action={dispatchFormAction} className="space-y-4 h-full flex flex-col">
                     {/* Campo oculto para el ID en modo edición */}
                     {isEditing && <input type="hidden" name="receptionId" value={reception.id} />}
 
-                    <div className="overflow-y-auto pr-6 h-[calc(80vh-150px)]">
+                    <div className="overflow-y-auto pr-6 flex-grow">
                         <div className="space-y-6">
                             {/* Sección de Datos Principales */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -200,12 +199,12 @@ export function ReceptionChecklistModal({
                             </div>
                         </div>
                     </div>
-                    <DialogFooter className="pt-4 border-t">
+                    <SheetFooter className="pt-4 border-t sticky bottom-0 bg-background">
                         <Button type="button" variant="ghost" onClick={onCloseAction}>Cancelar</Button>
                         <SubmitButton isEditing={isEditing} />
-                    </DialogFooter>
+                    </SheetFooter>
                 </form>
-            </DialogContent>
-        </Dialog>
+            </SheetContent>
+        </Sheet>
     );
 }

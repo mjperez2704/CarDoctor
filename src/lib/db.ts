@@ -5,7 +5,7 @@ import mysql from 'mysql2/promise';
 const pool = mysql.createPool({
     host: '195.250.27.25', // O la IP de tu servidor de base de datos
     user: 'cardoctor_user', // Tu usuario de la base de datos
-    password: 'GAOE560718qq6@', // Tu contraseña
+    password: 'cardoctor_user', // Tu contraseña
     database: 'cardoctor_db',
     port: 3306,
     waitForConnections: true,

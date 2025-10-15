@@ -84,7 +84,7 @@ export function ReceptionManager({ initialReceptions, clients, employees }: Rece
               <TableHead>Estado</TableHead>
               <TableHead>Fecha</TableHead>
               <TableHead>Cliente</TableHead>
-              <TableHead>Vehículo</TableTableHead>
+              <TableHead>Vehículo</TableHead>
               <TableHead>Diagnóstico Inicial</TableHead>
               <TableHead><span className="sr-only">Acciones</span></TableHead>
             </TableRow>

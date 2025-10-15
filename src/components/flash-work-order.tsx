@@ -6,7 +6,7 @@ import {
   CustomerData,
   VehicleData,
   ProductData,
-} from "@/app/(flash)/work-order/actions";
+} from "@/app/flash/work-order/actions";
 import {
   Card,
   CardContent,

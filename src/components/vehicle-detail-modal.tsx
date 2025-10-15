@@ -42,7 +42,7 @@ export function VehicleDetailModal({ isOpen, onCloseAction, vehicle }: VehicleDe
         CANCELADO: "destructive",
     };
 
-    const imageUrl = vehicle.imagen_url || "/assets/vehiculo_1.png"; // Fallback
+    const imageUrl = vehicle.imagen_url || "/assets/vehiculo_2.png"; // Fallback
 
     return (
         <Dialog open={isOpen} onOpenChange={onCloseAction}>
